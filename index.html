@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VectraFX Interactive Agency Cost Estimator. Select development, AI chatbot, and video editing parameters for a real-time invoice projection.">
+    <title>VectraFX Interactive Cost Estimator & Quoting System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="glass-nav print-hide">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <span class="gradient-tech">Vectra</span><span class="gradient-creative">Estimate</span>
+            </a>
+            <div class="nav-links">
+                <span class="nav-badge">Calculator Sandbox</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Workspace Container -->
+    <main class="calculator-container print-hide">
+        <div class="calculator-grid">
+            
+            <!-- Left: Inputs & Parameters -->
+            <section class="calc-inputs">
+                <div class="panel-header">
+                    <h2>Custom Service Selector</h2>
+                    <p>Slide ranges and toggle extras to formulate your project estimate.</p>
+                </div>
+
+                <!-- Page Count Slider Card -->
+                <div class="card glass">
+                    <div class="slider-header">
+                        <h3>Full-Stack Web Development</h3>
+                        <span class="slider-badge"><span id="pageVal">5</span> Pages</span>
+                    </div>
+                    <p class="slider-desc">Custom web page structures, styling layouts, and server optimizations.</p>
+                    <input type="range" id="pageSlider" min="1" max="20" value="5" class="custom-slider">
+                    <div class="slider-ticks">
+                        <span>1 Page</span>
+                        <span>10 Pages</span>
+                        <span>20 Pages</span>
+                    </div>
+                </div>
+
+                <!-- Video Editing Slider Card -->
+                <div class="card glass">
+                    <div class="slider-header">
+                        <h3>Cinematic Video Post-Production</h3>
+                        <span class="slider-badge"><span id="videoVal">2</span> Mins</span>
+                    </div>
+                    <p class="slider-desc">Manga panel animation sync, grading color filters, and dynamic typography.</p>
+                    <input type="range" id="videoSlider" min="0" max="10" value="2" class="custom-slider">
+                    <div class="slider-ticks">
+                        <span>0 Min (None)</span>
+                        <span>5 Mins</span>
+                        <span>10 Mins</span>
+                    </div>
+                </div>
+
+                <!-- Addon Integrations checklist -->
+                <div class="card glass checkbox-card">
+                    <h3>Integration Add-ons</h3>
+                    <div class="addons-list">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="addDatabase" value="500">
+                            <span class="check-box"></span>
+                            <div class="checkbox-details">
+                                <strong>Secure Database Architecture (+$500)</strong>
+                                <p>SQL/NoSQL relational schema setup for data persistence.</p>
+                            </div>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="addChatbot" value="800">
+                            <span class="check-box"></span>
+                            <div class="checkbox-details">
+                                <strong>Custom AI Chatbot Integration (+$800)</strong>
+                                <p>Bespoke assistant widget matching your company knowledge base.</p>
+                            </div>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="addSEO" value="300">
+                            <span class="check-box"></span>
+                            <div class="checkbox-details">
+                                <strong>SEO & PageSpeed Optimization Pack (+$300)</strong>
+                                <p>Compression models securing 95+ performance metrics.</p>
+                            </div>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="addAudio" value="200">
+                            <span class="check-box"></span>
+                            <div class="checkbox-details">
+                                <strong>High-Fidelity Audio Mastering (+$200)</strong>
+                                <p>Sound effects synchronization, voice enhancement, and custom audio layers.</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Real-time calculation summary -->
+            <section class="calc-summary">
+                <div class="panel-header">
+                    <h2>Live Price Projections</h2>
+                    <p>Estimated values computed dynamically based on system guidelines.</p>
+                </div>
+
+                <!-- Results Output Card -->
+                <div class="card glass summary-card">
+                    <div class="summary-top">
+                        <div class="summary-box">
+                            <span class="lbl-small">Total Estimate</span>
+                            <div class="cost-num">$<span id="costTotal">0</span></div>
+                        </div>
+                        <div class="summary-box">
+                            <span class="lbl-small">Timeline Projection</span>
+                            <div class="timeline-num"><span id="timelineTotal">0</span> Weeks</div>
+                        </div>
+                    </div>
+
+                    <div class="summary-details">
+                        <h4>Pricing Breakdown Summary</h4>
+                        <ul class="breakdown-list" id="breakdownList">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Client Info for Invoice -->
+                    <div class="client-meta-form">
+                        <div class="form-group">
+                            <label for="companyName">Company Name</label>
+                            <input type="text" id="companyName" placeholder="Acme Corp" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" id="btnInvoice">Generate Estimate Invoice</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal for Invoice Printout -->
+    <div class="modal-overlay" id="invoiceModal">
+        <div class="invoice-container glass">
+            <div class="invoice-header">
+                <div class="invoice-brand">
+                    <h2>Vectra<span>FX</span> Invoice</h2>
+                    <p>Digital Agency Estimates</p>
+                </div>
+                <div class="invoice-meta">
+                    <p>Invoice #: <b>EST-2026-9812</b></p>
+                    <p>Date: <span id="invoiceDate">May 30, 2026</span></p>
+                </div>
+            </div>
+
+            <div class="invoice-parties">
+                <div class="party">
+                    <strong>Issued By:</strong>
+                    <p>VectraFX Solutions</p>
+                    <p>Lahore, Pakistan</p>
+                    <p>contact@vectrafx.com</p>
+                </div>
+                <div class="party">
+                    <strong>Issued To:</strong>
+                    <p id="invClientCompany">Acme Corp</p>
+                    <p>Estimated Project Scope</p>
+                </div>
+            </div>
+
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Item Description</th>
+                        <th style="text-align: right;">Unit Scope</th>
+                        <th style="text-align: right;">Estimated Price</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceTableBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+
+            <div class="invoice-total-row">
+                <div>Estimated Timeline: <strong id="invTimeline">2 Weeks</strong></div>
+                <div class="total-big">Total Estimate: <span id="invTotal">$1,500</span></div>
+            </div>
+
+            <div class="invoice-note">
+                <p>Note: This is a generated estimate invoice computed automatically by the VectraFX sandbox tool. Final prices may adjust after scope alignment.</p>
+            </div>
+
+            <div class="invoice-actions print-hide">
+                <button class="btn-secondary" id="btnCloseModal">Back to Estimator</button>
+                <button class="btn-primary" id="btnPrintInvoice">Print / Save PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
